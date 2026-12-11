@@ -1,0 +1,143 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>GA4 HAR Checker｜送信ログの計測QA</title><link rel="canonical" href="https://atsushi-sunaga.github.io/ga4-har-checker/"><meta name="description" content="HARからGA4イベント要求・短時間反復候補・HTTP応答を整理するブラウザ内分析ツール。">
+<meta property="og:type" content="website"><meta property="og:site_name" content="株式会社unravel"><meta property="og:title" content="GA4 HAR Checker｜送信ログの計測QA"><meta property="og:description" content="HARからGA4イベント要求・短時間反復候補・HTTP応答を整理するブラウザ内分析ツール。"><meta property="og:url" content="https://atsushi-sunaga.github.io/ga4-har-checker/"><meta property="og:image" content="https://atsushi-sunaga.github.io/ga4-har-checker/docs/ogp.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="架空HARでGA4送信ログを解析した結果画面">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="GA4 HAR Checker｜送信ログの計測QA"><meta name="twitter:description" content="HARからGA4イベント要求・短時間反復候補・HTTP応答を整理するブラウザ内分析ツール。"><meta name="twitter:image" content="https://atsushi-sunaga.github.io/ga4-har-checker/docs/ogp.png"><meta name="twitter:image:alt" content="架空HARの分析結果">
+<style>
+:root{--ink:#20364d;--muted:#647489;--blue:#165eac;--line:#dde5ee;--bg:#f5f7fa;--danger:#a63b32;--warning:#986000}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.65 "Noto Sans JP","Noto Sans CJK JP","Hiragino Sans",Meiryo,sans-serif;color:var(--ink)}header{background:white;border-bottom:1px solid var(--line)}.head,main{width:min(1150px,calc(100% - 48px));margin:auto}.head{display:flex;justify-content:space-between;align-items:center;min-height:66px;gap:12px}.brand{font-weight:700;font-size:19px}.brand span{font-size:12px;color:var(--muted);font-weight:400;margin-left:12px}.local{font-size:12px;color:#116e5b}.local:before{content:"";display:inline-block;width:8px;height:8px;background:#168873;border-radius:50%;margin-right:7px}main{padding:30px 0 40px}.eyebrow{font-size:12px;color:var(--blue);font-weight:700;letter-spacing:.08em;margin:0 0 6px}h1{font-size:30px;line-height:1.35;margin:0 0 8px;letter-spacing:-.025em}h2{font-size:17px;margin:0}p{margin:6px 0 12px}.muted{color:var(--muted)}.panel{background:white;border:1px solid var(--line);border-radius:8px;padding:20px;margin:18px 0}.heading{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.note{font-size:12px;color:var(--muted)}.notice{padding:10px 12px;border:1px solid #d5e5f4;background:#f3f8fe;border-radius:5px;font-size:12px}.inputs{display:grid;grid-template-columns:minmax(0,2fr) minmax(140px,1fr) auto;gap:12px;align-items:end;margin-top:18px}label{display:block;font-weight:600;font-size:13px}input,select,button{font:inherit;color:var(--ink)}input[type=file],input[type=number],select{width:100%;max-width:100%;margin-top:5px;padding:8px 10px;border:1px solid #aab8c8;border-radius:5px;background:#fff;min-height:42px}input[type=file]{font-size:12px}button{padding:10px 16px;border:1px solid var(--blue);border-radius:6px;background:var(--blue);color:white;font-weight:600;cursor:pointer;min-height:42px}button.secondary{color:var(--blue);background:white;border-color:#b6c7d9}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #165eac;outline-offset:2px}.actions{display:flex;gap:8px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}.stat{background:white;border:1px solid var(--line);border-radius:7px;padding:15px;min-width:0}.stat span{display:block;font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.4}.stat small{display:block;font-size:11px;color:var(--muted);overflow-wrap:anywhere}.warning{color:var(--warning);font-weight:700}.danger{color:var(--danger);font-weight:700}.counts{display:flex;gap:8px 20px;flex-wrap:wrap;font-size:12px;padding:8px 0}.counts span{white-space:nowrap}.counts b{margin-left:4px}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:5px;margin-top:12px}table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:right;border-bottom:1px solid var(--line);padding:10px 9px;font-weight:400;vertical-align:top}thead th{background:#eff4fa;font-weight:600;white-space:nowrap}th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}tbody th{max-width:250px;overflow-wrap:anywhere;font-weight:600}tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}.evidence{text-align:left;white-space:pre-line;overflow-wrap:anywhere;font-size:11px;min-width:145px;color:var(--muted)}footer{font-size:12px;color:var(--muted);margin-top:20px}.error{color:var(--danger);padding:12px 0;font-weight:600}a{color:var(--blue)}[hidden]{display:none!important}@media(max-width:700px){.head,main{width:calc(100% - 28px)}.head{min-height:64px;flex-wrap:wrap;padding:10px 0;gap:3px}.brand span{display:none}main{padding-top:22px}h1{font-size:24px}.panel{padding:14px}.inputs{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:12px}.stat strong{font-size:24px}table{min-width:850px}.heading{align-items:start}.actions button{flex:1}.counts{gap:6px 12px}}
+</style></head><body><header><div class="head"><div class="brand">GA4 HAR Checker <span>unravel / 計測QA</span></div><div class="local">ブラウザ内処理</div></div></header>
+<main><p class="eyebrow">GA4 / NETWORK QA</p><h1>送信ログから計測の異常候補を確認する</h1><p class="muted">HARを読み込み、イベント要求の回数、短時間の反復、HTTP応答を配信先別に整理します。</p>
+<section class="panel"><div class="heading"><h2>01　HARを読み込む</h2><button type="button" class="secondary" id="sample">架空サンプルを試す</button></div>
+<p class="note">ChromeのDevTools → Networkで検証対象の操作を記録し、HAR（サニタイズ済み）をエクスポートします。</p>
+<div class="notice">HARには機密情報が残る場合があります。共有用HARを作るツールではありません。解析は端末内で行い、URL・クライアントID・セッションIDの生値は画面やCSVに出力しません。結果のイベント名も共有前に確認してください。</div>
+<div class="inputs"><div><label for="file">HARファイル（UTF-8・最大20 MiB）</label><input id="file" type="file" accept=".har,.json,application/json"><span id="file-label" class="note">未選択</span></div><div><label for="seconds">短時間反復の判定間隔（秒）</label><input id="seconds" type="number" min="0.1" max="10" step="0.1" value="2"></div><div class="actions"><button id="run" type="button">解析する</button><button id="reset" class="secondary" type="button">クリア</button></div></div><div id="error" role="alert" class="error" hidden></div></section>
+<section id="results" hidden><div class="heading"><h2>02　解析結果</h2><span id="context" class="note"></span></div>
+<div class="stats"><div class="stat"><span>解析できた要求</span><strong id="n-parsed">0</strong><small>1要求につき1イベント形式</small></div><div class="stat"><span>短時間反復候補</span><strong id="n-repeat" class="warning">0</strong><small>後続要求の件数</small></div><div class="stat"><span>HTTP 2xx以外</span><strong id="n-error" class="danger">0</strong><small>応答未確認を含まない</small></div><div class="stat"><span>解析できた配信先</span><strong id="n-streams">0</strong><small>測定IDは別名に置換</small></div></div>
+<div class="counts"><span>HAR全要求 <b id="n-entries"></b></span><span>対象URL <b id="n-matched"></b></span><span>対象外 <b id="n-excluded"></b></span><span>対象内・未解析 <b id="n-unsupported"></b></span><span>反復判定材料不足 <b id="n-insufficient"></b></span><span>HTTP 2xx <b id="n-ok"></b></span><span>応答未確認 <b id="n-unknown"></b></span></div>
+<p id="coverage" class="note" role="status"></p>
+<div class="panel"><div class="heading"><div><h2>配信先・イベント別の送信ログ</h2><span class="note">反復の判定間隔：<span id="window"></span>秒</span></div><button id="download" type="button" class="secondary" disabled>集計CSVを保存</button></div>
+<label style="max-width:260px;margin-top:12px" for="filter">表示する行<select id="filter"><option value="all">すべて</option><option value="repeat">反復候補あり</option><option value="http">応答を確認する</option><option value="insufficient">反復判定材料不足あり</option></select></label>
+<div class="table-wrap" tabindex="0" role="region" aria-label="イベント別集計表"><table><thead><tr><th scope="col">配信先</th><th scope="col">イベント</th><th scope="col">要求数</th><th scope="col">反復候補</th><th scope="col">判定材料不足</th><th scope="col">HTTP 2xx</th><th scope="col">2xx以外</th><th scope="col">応答未確認</th><th scope="col" style="text-align:left">証跡（HAR番号）</th></tr></thead><tbody id="rows"></tbody></table></div><p id="row-note" class="note"></p><p class="note">CSVは絞り込み前の全集計行を保存し、判定間隔・HAR全要求数・未解析件数も含めます。</p>
+<p class="notice">短時間反復候補は、同一測定ID・イベント名・クライアントID・セッションID・ページURLの直前要求との間隔が基準以下だった後続要求です。正当な反復操作・再送も含まれます。二重計測の確定やGA4の計上件数ではありません。証跡は log.entries 内の1始まりの番号で、反復と確認対象の応答は各行先頭3件を表示します。</p></div></section>
+<footer><p>対象：Googleの所定のHTTPS /g/collect、v=2、1要求1イベントのGETまたは対応するPOST本文。複数イベントのバッチ、独自収集先、Measurement Protocol、欠落・非対応形式は解析対象外または未解析です。HARにない通信は確認できません。GA4での計上はDebugView・リアルタイム等で別途確認してください。</p><p>v1.0.0 ｜ 株式会社unravel</p></footer></main>
+<script id="core">'use strict';
+const MAX_ENTRIES=20000,MAX_BYTES=20*1024*1024;
+const int=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
+const relevant=new Set(['v','tid','en','cid','sid','dl']);
+function params(s){
+ if(typeof s!=='string'||s.length>MAX_BYTES||/%(?![0-9a-f]{2})/i.test(s)||/[\r\n]/.test(s))throw Error('unsupported parameters');
+ const m=new Map();
+ for(const [k,v] of new URLSearchParams(s)){
+  if(!relevant.has(k))continue;
+  if(m.has(k)||v.includes('\uFFFD'))throw Error('ambiguous parameters');
+  m.set(k,v);
+ }
+ return m;
+}
+function endpoint(raw){
+ try{const u=new URL(raw);return u.protocol==='https:'&&!u.port&&!u.username&&!u.password&&!u.hash&&u.pathname==='/g/collect'&&(/^(?:www\.|region[0-9]+\.)?google-analytics\.com$/.test(u.hostname)||u.hostname==='analytics.google.com')?u:null;}catch{return null;}
+}
+function parseEntry(entry,u){
+ const r=entry.request;let m=params(u.search.slice(1));
+ if(r.method==='POST'){
+  const p=r.postData;
+  if(p&&typeof p.text==='string'){
+   const type=String(p.mimeType||'').split(';')[0].trim().toLowerCase();
+   if(!['application/x-www-form-urlencoded','text/plain',''].includes(type))throw Error('unsupported body');
+   if(p.text!==''&&(!p.text.includes('=')||/[\r\n]/.test(p.text)))throw Error('unsupported body');
+   for(const [k,v] of params(p.text)){if(m.has(k))throw Error('duplicate query/body');m.set(k,v);}
+  }else if(r.bodySize!==0||p){throw Error('missing body');}
+ }else if(r.method!=='GET'||r.postData||r.bodySize>0){throw Error('unsupported method');}
+ const event=m.get('en'),tid=m.get('tid');
+ if(m.get('v')!=='2'||!/^G-[A-Z0-9]{3,40}$/.test(tid||'')||!/^[A-Za-z][A-Za-z0-9_]{0,39}$/.test(event||''))throw Error('unknown event format');
+ const ts=entry.startedDateTime;
+ const t=typeof ts==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(ts)?Date.parse(ts):NaN;
+ const cid=m.get('cid'),sid=m.get('sid'),dl=m.get('dl');
+ let key=null;
+ try{const page=new URL(dl);if(cid&&sid&&Number.isFinite(t)&&['https:','http:'].includes(page.protocol)&&!page.username&&!page.password)key=JSON.stringify([tid,event,cid,sid,dl]);}catch{}
+ const st=entry.response?.status;
+ return {tid,event,key,t,status:int(st,200,299)?'ok':int(st,100,599)?'error':'unknown'};
+}
+function analyze(har,seconds=2){
+ if(typeof seconds!=='number'||!Number.isFinite(seconds)||seconds<0.1||seconds>10)throw Error('判定間隔は0.1〜10秒です。');
+ const entries=har?.log?.entries;
+ if(!Array.isArray(entries))throw Error('HARの log.entries がありません。');
+ if(entries.length>MAX_ENTRIES)throw Error('20,000リクエスト以下に絞ってください。');
+ const summary={entries:entries.length,matched:0,parsed:0,unsupported:0,excluded:0,repeat:0,insufficient:0,ok:0,error:0,unknown:0,streams:0};
+ const streams=new Map(),rows=new Map(),groups=new Map();
+ for(const [idx,e] of entries.entries()){
+  const u=endpoint(e?.request?.url);
+  if(!u){summary.excluded++;continue;}
+  summary.matched++;
+  let q;try{q=parseEntry(e,u);}catch{summary.unsupported++;continue;}
+  if(!streams.has(q.tid))streams.set(q.tid,'Stream '+(streams.size+1));
+  const stream=streams.get(q.tid),key=JSON.stringify([stream,q.event]);
+  if(!rows.has(key))rows.set(key,{stream,event:q.event,count:0,repeat:0,insufficient:0,ok:0,error:0,unknown:0,first:idx+1,pairs:[],responses:[]});
+  const r=rows.get(key);r.count++;r[q.status]++;summary[q.status]++;summary.parsed++;
+  if(q.status!=='ok'&&r.responses.length<3)r.responses.push({index:idx+1,status:q.status==='unknown'?null:e.response.status});
+  if(q.key===null){r.insufficient++;summary.insufficient++;continue;}
+  if(!groups.has(q.key))groups.set(q.key,[]);
+  groups.get(q.key).push({t:q.t,row:r,index:idx+1});
+ }
+ for(const group of groups.values()){
+  group.sort((a,b)=>a.t-b.t||a.index-b.index);
+  for(let i=1;i<group.length;i++){const a=group[i-1],b=group[i],gap=b.t-a.t;if(gap<=seconds*1000){b.row.repeat++;summary.repeat++;if(b.row.pairs.length<3)b.row.pairs.push({before:a.index,after:b.index,gapMs:gap});}}
+ }
+ summary.streams=streams.size;
+ return {summary,rows:[...rows.values()].sort((a,b)=>b.repeat-a.repeat||b.error-a.error||a.stream.localeCompare(b.stream,undefined,{numeric:true})||a.event.localeCompare(b.event)),seconds};
+}
+function evidence(r){return ['初回 #'+r.first,...r.pairs.map(p=>'反復 #'+p.before+' → #'+p.after+' ('+p.gapMs+'ms)'),...r.responses.map(p=>'応答 #'+p.index+': '+(p.status===null?'未確認':p.status))].join('\n');}
+const HEADER=['配信先別名','イベント名','解析できた要求','短時間反復候補','反復判定材料不足','HTTP 2xx','HTTP 2xx以外','応答未確認','証跡（HAR内番号・各先頭3件）','反復判定間隔（秒）','HAR全要求数','対象URL数','対象内未解析数','対象外数'];
+function csv(result){
+ const field=v=>{let s=String(v??'');if(/^[\s\uFEFF]*[=+\-@]/.test(s)||/^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};
+ return '\uFEFF'+[HEADER,...result.rows.map(r=>[r.stream,r.event,r.count,r.repeat,r.insufficient,r.ok,r.error,r.unknown,evidence(r),result.seconds,result.summary.entries,result.summary.matched,result.summary.unsupported,result.summary.excluded])].map(r=>r.map(field).join(',')).join('\r\n')+'\r\n';
+}
+window.GA4QA=Object.freeze({analyze,csv,endpoint,evidence,MAX_ENTRIES,MAX_BYTES});</script><script id="sample-data">const SAMPLE={"log":{"version":"1.2","creator":{"name":"Synthetic example","version":"1"},"entries":[{"startedDateTime":"2026-01-01T00:00:00.000Z","request":{"method":"GET","url":"https://www.google-analytics.com/g/collect?v=2&tid=G-SAMPLEA&en=page_view&sid=100&dl=https%3A%2F%2Fexample.com%2Fqa&cid=synthetic-client","bodySize":0},"response":{"status":204}},{"startedDateTime":"2026-01-01T00:00:00.500Z","request":{"method":"POST","url":"https://region1.google-analytics.com/g/collect?v=2&tid=G-SAMPLEA&sid=100&dl=https%3A%2F%2Fexample.com%2Fqa&cid=synthetic-client","bodySize":12,"postData":{"mimeType":"text/plain","text":"en=page_view"}},"response":{"status":204}},{"startedDateTime":"2026-01-01T00:00:05.000Z","request":{"method":"GET","url":"https://www.google-analytics.com/g/collect?v=2&tid=G-SAMPLEA&en=page_view&sid=100&dl=https%3A%2F%2Fexample.com%2Fqa&cid=synthetic-client","bodySize":0},"response":{"status":204}},{"startedDateTime":"2026-01-01T00:00:08.000Z","request":{"method":"GET","url":"https://www.google-analytics.com/g/collect?v=2&tid=G-SAMPLEA&en=generate_lead&sid=100&dl=https%3A%2F%2Fexample.com%2Fqa&cid=synthetic-client","bodySize":0},"response":{"status":204}},{"startedDateTime":"2026-01-01T00:00:08.500Z","request":{"method":"POST","url":"https://region1.google-analytics.com/g/collect?v=2&tid=G-SAMPLEA&sid=100&dl=https%3A%2F%2Fexample.com%2Fqa&cid=synthetic-client","bodySize":16,"postData":{"mimeType":"text/plain","text":"en=generate_lead"}},"response":{"status":500}},{"startedDateTime":"2026-01-01T00:00:09.000Z","request":{"method":"GET","url":"https://www.google-analytics.com/g/collect?v=2&tid=G-SAMPLEA&en=generate_lead&sid=100&dl=https%3A%2F%2Fexample.com%2Fqa","bodySize":0},"response":{"status":0}},{"startedDateTime":"2026-01-01T00:00:09.100Z","request":{"method":"GET","url":"https://www.google-analytics.com/g/collect?v=2&tid=G-SAMPLEB&en=page_view&sid=100&dl=https%3A%2F%2Fexample.com%2Fqa&cid=synthetic-client","bodySize":0},"response":{"status":204}},{"startedDateTime":"2026-01-01T00:00:09.200Z","request":{"method":"POST","url":"https://region1.google-analytics.com/g/collect?v=2&tid=G-SAMPLEA&sid=100&dl=https%3A%2F%2Fexample.com%2Fqa&cid=synthetic-client","bodySize":29,"postData":{"mimeType":"text/plain","text":"en=page_view\nen=generate_lead"}},"response":{"status":204}},{"startedDateTime":"2026-01-01T00:00:10Z","request":{"method":"GET","url":"https://example.com/image.png"},"response":{"status":200}}]}};</script><script>const $=s=>document.getElementById(s);
+let current=null,result=null,isSample=false,generation=0;
+const fmt=n=>Number(n).toLocaleString('ja-JP');
+function hide(){result=null;$('results').hidden=true;$('download').disabled=true;$('rows').replaceChildren();}
+function error(s){hide();$('error').textContent=s;$('error').hidden=false;}
+function clearError(){$('error').textContent='';$('error').hidden=true;}
+function renderRows(){
+ const selected=$('filter').value;
+ const rows=result.rows.filter(r=>selected==='all'||(selected==='repeat'?r.repeat>0:selected==='http'?r.error+r.unknown>0:r.insufficient>0));
+ $('rows').replaceChildren();
+ for(const r of rows){
+  const tr=document.createElement('tr');
+  for(const k of ['stream','event','count','repeat','insufficient','ok','error','unknown','evidence']){const val=k==='evidence'?GA4QA.evidence(r):r[k];
+   const td=document.createElement(k==='event'?'th':'td');if(k==='event')td.scope='row';
+   td.textContent=typeof val==='number'?fmt(val):val;
+   if(k==='repeat'&&val>0)td.className='warning';if(k==='error'&&val>0)td.className='danger';if(k==='evidence')td.className='evidence';
+   tr.append(td);
+  }
+  $('rows').append(tr);
+ }
+ $('row-note').textContent=rows.length?fmt(rows.length)+'組を表示中（配信先別名 × イベント名）':'該当する解析結果はありません。';
+}
+function run(){
+ clearError();
+ if(!current){error('HARファイルを選択するか、架空サンプルを読み込んでください。');return;}
+ try{
+  const seconds=$('seconds').valueAsNumber;result=GA4QA.analyze(current,seconds);const s=result.summary;
+  $('context').textContent=isSample?'架空サンプルの実行結果':'選択したHARの解析結果';
+  for(const k of ['entries','matched','parsed','unsupported','excluded','repeat','insufficient','streams','error','unknown','ok'])$('n-'+k).textContent=fmt(s[k]);
+  $('window').textContent=String(seconds);
+  $('coverage').textContent=s.parsed===0?'対応形式のイベント要求を解析できませんでした。計測が存在しないとは判断できません。':s.unsupported?'未解析の対象要求が残っています。下記は解析できた範囲の結果です。':'対応形式の要求を解析しました。HARに含まれない通信は対象外です。';
+  $('filter').value='all';renderRows();$('results').hidden=false;$('download').disabled=!result.rows.length;
+ }catch(e){error(e.message||'解析できませんでした。');}
+}
+$('file').addEventListener('change',async()=>{
+ const ticket=++generation;current=null;isSample=false;hide();clearError();$('file-label').textContent='未選択';$('run').disabled=false;
+ const file=$('file').files[0];if(!file)return;
+ if(file.size>GA4QA.MAX_BYTES){error('HARファイルは20 MiB以下にしてください。');return;}
+ $('run').disabled=true;
+ try{
+  const bytes=await file.arrayBuffer();if(ticket!==generation)return;
+  current=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));$('file-label').textContent='HAR読み込み済み';run();
+ }catch{if(ticket===generation){current=null;error('UTF-8のHAR JSONファイルを読み込めませんでした。');}}
+ finally{if(ticket===generation)$('run').disabled=false;}
+});
+$('sample').addEventListener('click',()=>{generation++;$('run').disabled=false;current=SAMPLE;isSample=true;$('file').value='';$('file-label').textContent='架空サンプル';run();});
+$('run').addEventListener('click',run);$('filter').addEventListener('change',()=>{if(result)renderRows();});
+$('reset').addEventListener('click',()=>{generation++;current=null;isSample=false;hide();clearError();$('file').value='';$('file-label').textContent='未選択';$('seconds').value='2';$('run').disabled=false;});
+$('download').addEventListener('click',()=>{if(!result||!result.rows.length)return;const a=document.createElement('a');const url=URL.createObjectURL(new Blob([GA4QA.csv(result)],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='ga4-har-summary.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});</script></body></html>

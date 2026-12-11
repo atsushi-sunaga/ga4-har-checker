@@ -1,0 +1,23 @@
+{
+  "version": "1.0.0",
+  "files": {
+    ".gitignore": "c2b127ad62460cd7a0ab7764bb760a268eb4e72eb6267622dd8b72c216b3c622",
+    ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+    ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "README.md": "d1ccac0e9874236a3ddaba38a19ec11bb128ab0474d935332fbc722444d7b379",
+    "LICENSE": "a376001512c0bc8d5b61bf7ea187fbfdadb51a9d902abe4eba8aa1b7663b423e",
+    "SPEC.md": "8aa48614cd614d298f69a6b460b0c1469092a6d7457fb1c5b4e89f44953b485b",
+    "X_POST.md": "62ac05f78e1889786a992c7ec39311f482cf14172ee7191f8f90a43eadc02dc0",
+    "index.html": "ded90dcc0e6570db1e6965efda443c55f52a9306fd84c133efe05e31849c3569",
+    "samples/sample.har": "89e8e3ab37aac44c7ca1c3ccc28ced80826123e80d3e91ce0f517ca2ddb46da3",
+    "samples/expected.json": "50dd5456ab5ce021ad37f0df86de0b40628858015baf197c29bb8337ee67fafc",
+    "samples/output.csv": "c8503968ea6a85ca9436a1b17eb204b060e9fbbbfe5a7f354b26db270589f6af",
+    "tests/test_browser.py": "9388f3f3ac7bfaf9a8c896c2ecf33c32fe4a8ee1ff5fadde7b8275bf0abaacce",
+    "docs/desktop.png": "6b3793489f8a526460481eab2a783ea9d65cf67996b131684ed29d114dfd29e1",
+    "docs/mobile.png": "1ba8249c2cabbcb6ab8cfe1bc4acc554e1db5eaee96b6dd2af7690c6434d7cc3",
+    "docs/result.png": "3c6f3f6afff4e107ea6142c9a46a8e2bde4ed2157ae3a447a9c4957d8e9bcf47",
+    "docs/ogp.png": "4f39f7fc24ca1252e7f5a8709654621660faf20cf1366143ebe2e3efa920a5e2",
+    "docs/VALIDATION.md": "d7e72e34e3eaa33a697ca883cb2f0b25c2ddea7f8f14a4a15c751ff1c8149eae"
+  },
+  "x_text_sha256": "f70d251df62d96ab81063334f403eba3d5de75a111ebf555271b2e7cb0cd4f6c"
+}

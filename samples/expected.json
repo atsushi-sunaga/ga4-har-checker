@@ -1,0 +1,78 @@
+{
+  "summary": {
+    "entries": 9,
+    "matched": 8,
+    "parsed": 7,
+    "unsupported": 1,
+    "excluded": 1,
+    "repeat": 2,
+    "insufficient": 1,
+    "ok": 5,
+    "error": 1,
+    "unknown": 1,
+    "streams": 2
+  },
+  "rows": [
+    {
+      "stream": "Stream 1",
+      "event": "generate_lead",
+      "count": 3,
+      "repeat": 1,
+      "insufficient": 1,
+      "ok": 1,
+      "error": 1,
+      "unknown": 1,
+      "first": 4,
+      "pairs": [
+        {
+          "before": 4,
+          "after": 5,
+          "gapMs": 500
+        }
+      ],
+      "responses": [
+        {
+          "index": 5,
+          "status": 500
+        },
+        {
+          "index": 6,
+          "status": null
+        }
+      ]
+    },
+    {
+      "stream": "Stream 1",
+      "event": "page_view",
+      "count": 3,
+      "repeat": 1,
+      "insufficient": 0,
+      "ok": 3,
+      "error": 0,
+      "unknown": 0,
+      "first": 1,
+      "pairs": [
+        {
+          "before": 1,
+          "after": 2,
+          "gapMs": 500
+        }
+      ],
+      "responses": []
+    },
+    {
+      "stream": "Stream 2",
+      "event": "page_view",
+      "count": 1,
+      "repeat": 0,
+      "insufficient": 0,
+      "ok": 1,
+      "error": 0,
+      "unknown": 0,
+      "first": 7,
+      "pairs": [],
+      "responses": []
+    }
+  ],
+  "seconds": 2
+}
