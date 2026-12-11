@@ -2,7 +2,9 @@
 
 Chrome DevToolsなどで保存したHARのうち、対応するGoogle Analytics 4の送信要求を配信先・イベント名別に集計し、短時間の反復候補やHTTP応答を確認する無料のローカル分析ツールです。
 
-![架空HARを読み込んだ実際の結果画面](docs/ogp.png)
+![ブラウザ版・架空HARを読み込んだ実際の結果画面](docs/ogp-ashiato-0725da09b197.png)
+
+ブラウザ版はASHIATO参考のUI、青グラデーションヘッダー、同梱Webフォントによる表示に更新しています。解析機能・架空サンプルの結果は従来どおりです。固定配布版v1.0.0のZIPと当時の検証資料は変更していません。ブラウザ版のフォントはSIL Open Font License 1.1に従い、[利用条件](assets/fonts/OFL.txt)をソースとは別に保管しています。
 
 [ブラウザで試す](https://atsushi-sunaga.github.io/ga4-har-checker/) ｜ [固定版v1.0.0のZIPを取得](https://raw.githubusercontent.com/atsushi-sunaga/ga4-har-checker/3a3fad92e6d0a6d76dc5cea0fea6915d013579ed/release.zip)
 
