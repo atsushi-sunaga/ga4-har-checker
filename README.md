@@ -4,8 +4,12 @@ Chrome DevToolsなどで保存したHARのうち、対応するGoogle Analytics 
 
 ![架空HARを読み込んだ実際の結果画面](docs/ogp.png)
 
+[ブラウザで試す](https://atsushi-sunaga.github.io/ga4-har-checker/) ｜ [固定版v1.0.0のZIPを取得](https://raw.githubusercontent.com/atsushi-sunaga/ga4-har-checker/3a3fad92e6d0a6d76dc5cea0fea6915d013579ed/release.zip)
+
+[承認済み固定版のソースと検証記録](https://github.com/atsushi-sunaga/ga4-har-checker/tree/3a3fad92e6d0a6d76dc5cea0fea6915d013579ed)
+
 ## 使い方
-1. 配布ZIPを展開し、index.html をブラウザで開きます。利用に追加ライブラリやサーバーは不要です。
+1. 上記のブラウザ版を開くか、固定版の配布ZIPを展開して index.html をブラウザで開きます。利用に追加ライブラリやサーバーは不要です。
 2. 最初は「架空サンプルを試す」で画面を確認してください。
 3. 自分が検証を許可されたサイトについてChrome DevToolsのNetworkで対象の操作を記録します。必要に応じてログを保持し、検証開始前に無関係なログを消してください。
 4. HAR（サニタイズ済み）としてエクスポートし、このツールのファイル欄で読み込みます。UTF-8、20 MiB以下、20,000要求以下。
@@ -35,4 +39,4 @@ Chrome DevToolsなどで保存したHARのうち、対応するGoogle Analytics 
 開発検証時のみPython、Playwright、Chrome/Chromiumが必要です。
     python3 tests/test_browser.py
 
-制作：株式会社unravel。MITライセンス案・一般公開前の確認用です。公開時に権利者承認、配布版の照合、実際のXカード表示を確認します。
+制作：株式会社unravel。2026年12月11日にv1.0.0をMITライセンスで一般公開しました。配布ZIPと固定版の検証記録は公開準備時点の状態を保持しています。X上のカード実表示は投稿前に別途確認します。
