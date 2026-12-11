@@ -40,3 +40,7 @@ Chrome DevToolsなどで保存したHARのうち、対応するGoogle Analytics 
     python3 tests/test_browser.py
 
 制作：株式会社unravel。2026年12月11日にv1.0.0をMITライセンスで一般公開しました。配布ZIPと固定版の検証記録は公開準備時点の状態を保持しています。X上のカード実表示は投稿前に別途確認します。
+
+## 制作・お問い合わせ
+
+株式会社unravelが制作した無料ツールです。GA4・GTMの計測改善についてご相談がある場合は、[お問い合わせはこちら](https://unravelling-the-world.co.jp/media/contact/?utm_source=github&utm_medium=tool&utm_campaign=ga4_har_checker)。
